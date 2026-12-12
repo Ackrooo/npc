@@ -29,6 +29,11 @@ jobs:
       - name: Extract mod source
         run: unzip companions-mod-0.1.0-source.zip -d source
 
+      - name: Patch Minecraft 26.x API names
+        run: |
+          sed -i 's/net.minecraft.world.entity.npc.Villager/net.minecraft.world.entity.npc.villager.Villager/' source/companions/src/main/java/dev/ackro/companions/Companions.java
+          sed -i 's/ServerTickEvents.END_WORLD_TICK/ServerTickEvents.END_LEVEL_TICK/' source/companions/src/main/java/dev/ackro/companions/Companions.java
+
       - name: Build mod
         working-directory: source/companions
         run: gradle build --no-daemon
