@@ -33,6 +33,8 @@ jobs:
         run: |
           sed -i 's/net.minecraft.world.entity.npc.Villager/net.minecraft.world.entity.npc.villager.Villager/' source/companions/src/main/java/dev/ackro/companions/Companions.java
           sed -i 's/ServerTickEvents.END_WORLD_TICK/ServerTickEvents.END_LEVEL_TICK/' source/companions/src/main/java/dev/ackro/companions/Companions.java
+          echo "Patched imports and event hook:"
+          grep -nE 'Villager|ServerTickEvents' source/companions/src/main/java/dev/ackro/companions/Companions.java
 
       - name: Build mod
         working-directory: source/companions
